@@ -1,0 +1,2 @@
+ts=2027-01-01T03:12:00Z user=bob src=203.0.113.20 result=success method=password host=web01
+ts=2027-01-01T03:13:00Z user=bob src=203.0.113.20 result=failure method=password host=web01
