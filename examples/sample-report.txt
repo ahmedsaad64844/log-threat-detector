@@ -1,0 +1,53 @@
+log-threat-detector 0.1.0
+Source : data/sample_auth.log (sshd)
+Events : 56 parsed, 2 skipped
+Rules  : brute_force, credential_stuffing, distributed_brute_force, impossible_travel, off_hours
+Run at : 2027-01-01T15:31:14Z
+
+Summary: 4 high, 0 medium, 1 low, 0 info
+
+Alerts
+------
+HIGH   brute_force              Successful login after repeated failures
+       alice failed 8 times against alice from 203.0.113.5 between 10:10:00 and 10:10:42 and then succeeded.
+       - 2027-01-01 10:10:00 alice@203.0.113.5 failure
+       - 2027-01-01 10:10:06 alice@203.0.113.5 failure
+       - 2027-01-01 10:10:12 alice@203.0.113.5 failure
+       - 2027-01-01 10:10:18 alice@203.0.113.5 failure
+       - 2027-01-01 10:10:24 alice@203.0.113.5 failure
+       - 2027-01-01 10:10:30 alice@203.0.113.5 failure
+       - ... and 3 more event(s)
+       action: Treat the account as compromised: rotate its credentials, revoke its sessions, and block or challenge the source address.
+
+HIGH   credential_stuffing      Credential stuffing pattern
+       198.51.100.77 tried 14 distinct accounts in 15 minutes with 0 success(es).
+       - 2027-01-01 14:00:00 mchen@198.51.100.77 failure
+       - 2027-01-01 14:00:50 rpatel@198.51.100.77 failure
+       - 2027-01-01 14:01:40 tkim@198.51.100.77 failure
+       - 2027-01-01 14:02:30 sgarcia@198.51.100.77 failure
+       - 2027-01-01 14:03:20 lnguyen@198.51.100.77 failure
+       - 2027-01-01 14:04:10 pokafor@198.51.100.77 failure
+       - ... and 8 more event(s)
+       action: Block the source, force a password reset for any account that succeeded, and enable breached-password checks on the login.
+
+HIGH   distributed_brute_force  Distributed brute force against one account
+       root was attacked from 12 addresses in 60 minutes, at most 2 attempts each.
+       - 2027-01-01 16:00:00 root@192.0.2.101 failure
+       - 2027-01-01 16:00:25 root@192.0.2.101 failure
+       - 2027-01-01 16:03:00 root@192.0.2.102 failure
+       - 2027-01-01 16:03:25 root@192.0.2.102 failure
+       - 2027-01-01 16:06:00 root@192.0.2.103 failure
+       - 2027-01-01 16:06:25 root@192.0.2.103 failure
+       - ... and 18 more event(s)
+       action: Require a second factor for the account and block the address ranges together rather than one address at a time.
+
+HIGH   impossible_travel        Impossible travel between two logins
+       carol signed in from London (203.0.113.9) and then from Tokyo (192.0.2.44) 1.0 hours later, 9559 km apart, which needs 9559 km/h.
+       - 2027-01-01 11:00:00 carol@203.0.113.9 success
+       - 2027-01-01 12:00:00 carol@192.0.2.44 success
+       action: Treat the session as hijacked until proven otherwise: revoke the sessions, reset the password and check what the account did.
+
+LOW    off_hours                Login outside working hours
+       bob signed in 1 time(s) outside 07:00-19:00 on 2027-01-01 (UTC).
+       - 2027-01-01 03:12:44 bob@203.0.113.20 success
+       action: Confirm with the account owner that the session was theirs; if not, treat it as account misuse.
