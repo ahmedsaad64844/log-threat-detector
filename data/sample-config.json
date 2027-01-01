@@ -1,0 +1,9 @@
+{
+  "rules": {
+    "brute_force": {"threshold": 5, "window_minutes": 10},
+    "credential_stuffing": {"window_minutes": 15, "min_accounts": 10},
+    "distributed_brute_force": {"window_minutes": 60, "min_sources": 10, "max_failures_per_source": 3},
+    "off_hours": {"start_hour": 7, "end_hour": 19, "weekdays_only": true, "timezone": "UTC"},
+    "impossible_travel": {"max_speed_kmh": 900, "min_distance_km": 100}
+  }
+}

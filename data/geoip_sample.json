@@ -1,0 +1,9 @@
+{
+  "203.0.113.5": {"lat": 52.3676, "lon": 4.9041, "country": "NL", "label": "Amsterdam"},
+  "203.0.113.9": {"lat": 51.5074, "lon": -0.1278, "country": "GB", "label": "London"},
+  "203.0.113.20": {"lat": 52.3676, "lon": 4.9041, "country": "NL", "label": "Amsterdam"},
+  "192.0.2.44": {"lat": 35.6762, "lon": 139.6503, "country": "JP", "label": "Tokyo"},
+  "198.51.100.30": {"lat": 40.4168, "lon": -3.7038, "country": "ES", "label": "Madrid"},
+  "198.51.100.77": {"lat": 50.1109, "lon": 8.6821, "country": "DE", "label": "Frankfurt"},
+  "192.0.2.0/24": {"lat": 48.8566, "lon": 2.3522, "country": "FR", "label": "Paris"}
+}
